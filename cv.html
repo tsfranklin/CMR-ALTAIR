@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio Altair - Mi CV</title>
+    <!-- Aquí enlazarás tu CSS más adelante: <link rel="stylesheet" href="css/style.css"> -->
+</head>
+<body>
+
+    <!-- ENCABEZADO GLOBAL SEMÁNTICO -->
+    <header class="main-header" aria-label="Cabecera principal">
+        <div class="logo-wrapper">
+            <img src="logo-altair.png" alt="Logo corporativo del Colegio Altair">
+            <span>Colegio Altair - Portal del Estudiante</span>
+        </div>
+        <nav class="acciones-usuario" aria-label="Navegación de usuario">
+            <button type="button" class="btn-volver">&larr; Volver al Inicio</button>
+            <div class="perfil-mini">
+                <span>Lucía García<br><small>4.º ESO - Grupo B</small></span>
+                <img src="foto-lucia.jpg" alt="Avatar de Lucía García, alumna de 4º de ESO">
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL ÚNICO -->
+    <main id="main-content">
+
+        <!-- =========================================================
+             VISTA 1: LECTURA DEL CV 
+             ========================================================= -->
+        <article id="ventana-lectura" aria-hidden="false">
+            <header class="barra-herramientas">
+                <h1>Mi CV</h1>
+                <div class="botones-accion">
+                    <button type="button" id="btn-compartir" aria-controls="modal-compartir" aria-expanded="false">&#128279; Compartir / Enviar</button>
+                    <button type="button" id="btn-imprimir" aria-controls="modal-imprimir" aria-expanded="false">&#128424; Imprimir</button>
+                    <!-- Este botón controla la apertura de la ventana de edición -->
+                    <button type="button" id="btn-editar" aria-controls="ventana-edicion" aria-expanded="false">&#9998; Editar</button>
+                </div>
+            </header>
+
+            <section class="documento-cv">
+                <aside class="columna-contacto" aria-label="Datos de contacto y habilidades">
+                    <!-- Uso de figure y figcaption para agrupar semánticamente la imagen (UT3) -->
+                    <figure class="foto-perfil-cv">
+                        <img src="foto-lucia.jpg" alt="Fotografía formal de Lucía García">
+                        <figcaption class="sr-only">Fotografía de perfil profesional</figcaption>
+                    </figure>
+                    
+                    <h2>Contacto</h2>
+                    <ul>
+                        <li><strong>Móvil:</strong> 600 123 456</li>
+                        <li><strong>Fijo:</strong> 954 11 22 33</li>
+                        <li><strong>Email:</strong> lgarcia@colegioaltair.net</li>
+                        <li><strong>Email 2:</strong> lucia.garcia@gmail.com</li>
+                        <li><strong>Domicilio:</strong> Calle Primavera, 15. 2º B. 41001 - Sevilla</li>
+                    </ul>
+
+                    <h2>Habilidades</h2>
+                    <ul>
+                        <li>Comunicación y escucha activa</li>
+                        <li>Trabajo en equipo</li>
+                        <li>Organización del estudio</li>
+                        <li>Resolución de problemas</li>
+                        <li>Programación con Arduino</li>
+                    </ul>
+                </aside>
+
+                <div class="columna-contenido">
+                    <header>
+                        <h2>Lucía García</h2>
+                        <p>Estudiante de 4.º ESO - Colegio Altair</p>
+                    </header>
+
+                    <section aria-labelledby="titulo-perfil">
+                        <h3 id="titulo-perfil">Perfil Profesional</h3>
+                        <p>Soy alumna de 4.º de ESO, con interés por la tecnología y el aprendizaje colaborativo. Me gusta ayudar a mis compañeros y participar en proyectos del colegio...</p>
+                    </section>
+
+                    <section aria-labelledby="titulo-formacion">
+                        <h3 id="titulo-formacion">Formación Académica</h3>
+                        <article class="item-formacion">
+                            <p><small>Curso 2026-2027 - En curso</small></p>
+                            <h4>Educación Secundaria Obligatoria</h4>
+                            <p>Colegio Altair - 4.º ESO - Grupo B</p>
+                        </article>
+                        <article class="item-formacion">
+                            <p><small>Julio 2026</small></p>
+                            <h4>Taller de robótica y programación</h4>
+                            <p>Campus tecnológico de verano</p>
+                        </article>
+                    </section>
+
+                    <section aria-labelledby="titulo-experiencia">
+                        <h3 id="titulo-experiencia">Experiencia</h3>
+                        <article class="item-experiencia">
+                            <p><small>Septiembre 2026 - Actualidad - Voluntariado</small></p>
+                            <h4>Apoyo escolar entre compañeros</h4>
+                            <p>Colegio Altair - Acompañamiento a alumnos de 1.º de ESO en sus tareas...</p>
+                        </article>
+                    </section>
+                </div>
+            </section>
+        </article>
+
+        <!-- =========================================================
+             VISTA 2: EDICIÓN DEL CV 
+             ========================================================= -->
+        <!-- Oculto por defecto. aria-hidden notifica a los lectores de pantalla -->
+        <article id="ventana-edicion" style="display: none;" aria-hidden="true">
+            <header class="barra-herramientas">
+                <h1>Mi CV <small>(Modo edición)</small></h1>
+                <div class="botones-accion">
+                    <button type="button" id="btn-cancelar-edicion">Cancelar</button>
+                    <button type="button" id="btn-guardar-cambios">Guardar Cambios</button>
+                </div>
+            </header>
+
+            <!-- Region viva para notificar cambios dinámicos a usuarios con discapacidad -->
+            <div id="notificacion-guardado" aria-live="polite" aria-atomic="true"></div>
+
+            <form id="formulario-cv">
+                <section class="documento-cv">
+                    <aside class="columna-contacto" aria-label="Edición de contacto">
+                        <button type="button">Cambiar Foto de Perfil</button>
+                        
+                        <h2>Contacto</h2>
+                        <label>Móvil: <input type="text" value="600 123 456"></label><br>
+                        <label>Fijo: <input type="text" value="954 11 22 33"></label><br>
+                        <label>Email: <input type="email" value="lgarcia@colegioaltair.net"></label><br>
+                        <label>Domicilio: <textarea>Calle Primavera, 15. 2º B. 41001 - Sevilla</textarea></label>
+
+                        <h2>Habilidades</h2>
+                        <ul id="lista-habilidades-edit">
+                            <li><input type="text" value="Comunicación y escucha activa" aria-label="Habilidad"> <button type="button" class="btn-eliminar" aria-label="Eliminar habilidad">X</button></li>
+                            <li><input type="text" value="Trabajo en equipo" aria-label="Habilidad"> <button type="button" class="btn-eliminar" aria-label="Eliminar habilidad">X</button></li>
+                        </ul>
+                        <button type="button" id="btn-add-habilidad">+ Añadir Habilidad</button>
+                    </aside>
+
+                    <div class="columna-contenido">
+                        <label>Nombre Completo: <input type="text" value="Lucía García"></label><br>
+                        <label>Subtítulo Profesional: <input type="text" value="Estudiante de 4.º ESO - Colegio Altair"></label>
+
+                        <h2>Perfil Profesional</h2>
+                        <textarea rows="4" style="width: 100%;" aria-label="Descripción del perfil profesional">Soy alumna de 4.º de ESO, con interés por la tecnología...</textarea>
+
+                        <h2>Formación Académica</h2>
+                        <div id="contenedor-formacion">
+                            <fieldset class="item-formacion-edit">
+                                <legend class="sr-only">Bloque de formación</legend>
+                                <input type="text" value="Curso 2026-2027 - En curso" aria-label="Fecha de formación">
+                                <input type="text" value="Educación Secundaria Obligatoria" aria-label="Título obtenido">
+                                <textarea aria-label="Descripción de la formación">Colegio Altair - 4.º ESO - Grupo B</textarea>
+                                <button type="button" class="btn-eliminar">Eliminar Formación</button>
+                                <hr>
+                            </fieldset>
+                        </div>
+                        <button type="button" id="btn-add-formacion">+ Añadir Formación</button>
+
+                        <h2>Experiencia</h2>
+                        <div id="contenedor-experiencia">
+                            <fieldset class="item-experiencia-edit">
+                                <legend class="sr-only">Bloque de experiencia</legend>
+                                <input type="text" value="Septiembre 2026 - Actualidad - Voluntariado" aria-label="Fecha de experiencia">
+                                <input type="text" value="Apoyo escolar entre compañeros" aria-label="Puesto o cargo">
+                                <textarea aria-label="Descripción de la experiencia">Colegio Altair - Acompañamiento a alumnos de 1.º de ESO...</textarea>
+                                <button type="button" class="btn-eliminar">Eliminar Experiencia</button>
+                                <hr>
+                            </fieldset>
+                        </div>
+                        <button type="button" id="btn-add-experiencia">+ Añadir Experiencia</button>
+                    </div>
+                </section>
+            </form>
+        </article>
+
+    </main>
+
+    <!-- =========================================================
+         VENTANAS MODALES (Nativas HTML5)
+         ========================================================= -->
+    <dialog id="modal-compartir" aria-labelledby="titulo-compartir">
+        <div class="modal-contenido">
+            <p><small>CURRÍCULUM - COMPARTIR DOCUMENTO</small></p>
+            <h2 id="titulo-compartir">Compartir documento</h2>
+            <div class="opciones-compartir">
+                <button type="button">&#9993; Gmail</button>
+                <button type="button">&#128172; WhatsApp</button>
+                <button type="button">&#128279; Copiar Enlace</button>
+            </div>
+            <br>
+            <button type="button" id="btn-cerrar-compartir">Cerrar</button>
+        </div>
+    </dialog>
+
+    <dialog id="modal-imprimir" aria-labelledby="titulo-imprimir">
+        <div class="modal-contenido">
+            <p><small>CURRÍCULUM - IMPRESIÓN Y EXPORTACIÓN</small></p>
+            <h2 id="titulo-imprimir">Opciones de impresión</h2>
+            <div class="opciones-imprimir">
+                <button type="button">&#128424; Imprimir en papel</button>
+                <button type="button">&#128196; Descargar PDF</button>
+            </div>
+            <br>
+            <button type="button" id="btn-cerrar-imprimir">Cancelar</button>
+        </div>
+    </dialog>
+
+    <!-- ENLACE AL SCRIPT EXTERNO -->
+    <script src="js/cv.js" defer></script>
+</body>
+</html>

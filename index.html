@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Colegio Altair - Portal del Estudiante</title>
+    <meta name="description" content="Acceso al Portal del Estudiante del Colegio Altair para gestionar y descargar tu currículum académico.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page" data-page="login">
+    <div class="login-bg-pattern" aria-hidden="true"></div>
+
+    <main class="login-wrapper" id="main-content">
+        <div class="login-brand-header">
+            <img src="img/logo-altair.png" alt="Escudo del Colegio Altair" class="login-brand__logo" width="54" height="63">
+            <div class="login-brand__copy">
+                <span class="login-brand__name">Colegio Altair</span>
+                <span class="login-brand__sub">PORTAL DEL ESTUDIANTE</span>
+            </div>
+        </div>
+
+        <section class="login-card" aria-labelledby="login-heading">
+            <header class="login-card__header">
+                <h1 id="login-heading" class="login-card__title">Iniciar Sesión</h1>
+                <p class="login-card__subtitle">Introduce tus credenciales institucionales para acceder a tu panel de gestión de currículum.</p>
+            </header>
+
+            <!-- Alerta general de estado / error -->
+            <div id="login-alert" class="form-alert" role="alert" aria-live="assertive" hidden></div>
+
+            <form id="login-form" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email" class="form-label">Correo Electrónico</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                        </span>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input has-icon-left"
+                            placeholder="nombre.apellido@colegioaltair.net"
+                            autocomplete="username"
+                            required
+                            aria-describedby="email-error"
+                        >
+                    </div>
+                    <p id="email-error" class="field-error" role="alert" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input has-icon-left has-icon-right"
+                            placeholder="Introduce tu contraseña"
+                            autocomplete="current-password"
+                            required
+                            aria-describedby="password-error"
+                        >
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="password-toggle"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false"
+                        >
+                            <svg class="icon-eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icon-eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                                <line x1="2" y1="2" x2="22" y2="22"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="password-error" class="field-error" role="alert" aria-live="polite"></p>
+                </div>
+
+                <div class="login-options">
+                    <label class="checkbox-label" for="remember">
+                        <input type="checkbox" id="remember" name="remember" class="checkbox-input">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#recuperar" id="forgot-password-link" class="link-accent">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" id="btn-login-submit" class="btn btn-primary btn-block btn-lg">
+                    <span class="btn-label">Acceder al Portal</span>
+                    <span class="btn-spinner" aria-hidden="true" hidden></span>
+                </button>
+            </form>
+
+            <!-- Caja visible con credenciales ficticias de prueba -->
+            <aside class="demo-credentials" aria-label="Credenciales de prueba para acceso">
+                <div class="demo-credentials__header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>Credenciales de acceso (demo)</span>
+                    <button type="button" id="btn-autofill-demo" class="btn-autofill" title="Rellenar automáticamente">Autocompletar</button>
+                </div>
+                <p class="demo-credentials__body">
+                    <strong>Usuario:</strong> <code>lucia.garcia@colegioaltair.net</code>
+                    <span class="demo-credentials__sep">|</span>
+                    <strong>Contraseña:</strong> <code>123456</code>
+                </p>
+            </aside>
+        </section>
+
+        <p class="login-footer-note">CURSO 2026–2027 &middot; Colegio Altair &middot; Contigo en cada paso.</p>
+    </main>
+
+    <!-- Modal informativo de recuperación de contraseña -->
+    <div id="modal-forgot" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-forgot-title" hidden>
+        <div class="modal-dialog modal-dialog--sm">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">ACCESO &middot; RECUPERACIÓN</span>
+                    <h2 id="modal-forgot-title" class="modal-title">¿Olvidaste tu contraseña?</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-forgot" aria-label="Cerrar ventana">&times;</button>
+            </header>
+            <div class="modal-body">
+                <p class="text-secondary">
+                    Si has olvidado tu clave institucional, ponte en contacto con la Secretaría del Colegio Altair o con tu tutor de 4.º ESO para restablecerla.
+                </p>
+                <p class="text-secondary" style="margin-top: 0.75rem;">
+                    Para esta demostración puedes acceder con el correo <strong>lucia.garcia@colegioaltair.net</strong> y la contraseña <strong>123456</strong>.
+                </p>
+            </div>
+            <footer class="modal-footer">
+                <button type="button" class="btn btn-primary" data-close-modal="modal-forgot">Entendido</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

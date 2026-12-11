@@ -1,0 +1,302 @@
+/* ==========================================================================
+   COLEGIO ALTAIR - PORTAL DEL ESTUDIANTE
+   css/login.css — Pantalla de autenticación
+   ========================================================================== */
+
+.login-page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #EEF4FB 0%, #F5F7FA 52%, #E8F0FA 100%);
+    overflow-x: hidden;
+    padding: 2rem 1.25rem;
+}
+
+/* Trama geométrica sutil azul claro */
+.login-bg-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 18% 18%, rgba(37, 99, 235, 0.08) 0, transparent 36%),
+        radial-gradient(circle at 84% 82%, rgba(13, 35, 58, 0.08) 0, transparent 40%),
+        linear-gradient(rgba(27, 54, 93, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 54, 93, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+}
+
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Marca institucional superior */
+.login-brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.95rem;
+    margin-bottom: 1.65rem;
+}
+
+.login-brand__logo {
+    width: 52px;
+    height: 61px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(13, 35, 58, 0.12));
+}
+
+.login-brand__copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.login-brand__name {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: -0.025em;
+}
+
+.login-brand__sub {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+/* Tarjeta central blanca */
+.login-card {
+    width: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    padding: 2.15rem 2rem 1.85rem;
+}
+
+.login-card__header {
+    text-align: center;
+    margin-bottom: 1.65rem;
+}
+
+.login-card__title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+}
+
+.login-card__subtitle {
+    font-size: 0.885rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+/* Alerta general */
+.form-alert {
+    padding: 0.75rem 0.95rem;
+    border-radius: var(--radius-md);
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 1.15rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.4;
+}
+
+.form-alert--error {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger-hover);
+    border: 1px solid var(--color-danger-border);
+}
+
+.form-alert--success {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+    border: 1px solid #A7F3D0;
+}
+
+/* Campos de entrada con icono */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--color-text-muted);
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.form-input.has-icon-left {
+    padding-left: 2.65rem;
+}
+
+.form-input.has-icon-right {
+    padding-right: 2.75rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.55rem;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.password-toggle:hover {
+    color: var(--color-primary);
+    background-color: var(--color-surface-subtle);
+}
+
+/* Opciones Recordarme + Olvidaste contraseña */
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.35rem 0 1.35rem;
+    font-size: 0.835rem;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.link-accent {
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.link-accent:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+}
+
+/* Indicador giratorio de carga en el botón */
+.btn-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Caja de credenciales de prueba */
+.demo-credentials {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--color-accent-soft);
+    border: 1px solid #BFDBFE;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    color: var(--color-primary-mid);
+}
+
+.demo-credentials__header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.45rem;
+}
+
+.btn-autofill {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+    border: 1px solid #BFDBFE;
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.65rem;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-autofill:hover {
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    border-color: var(--color-accent);
+}
+
+.demo-credentials__body {
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.demo-credentials__body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 0.1rem 0.38rem;
+    border-radius: 4px;
+    border: 1px solid #DBEAFE;
+    color: var(--color-primary);
+}
+
+.demo-credentials__sep {
+    margin: 0 0.35rem;
+    color: #93C5FD;
+}
+
+.login-footer-note {
+    margin-top: 1.35rem;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.65rem 1.3rem 1.5rem;
+    }
+
+    .login-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}

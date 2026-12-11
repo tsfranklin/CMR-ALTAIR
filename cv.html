@@ -1,214 +1,432 @@
 <!DOCTYPE html>
 <html lang="es" dir="ltr">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colegio Altair - Mi CV</title>
-    <!-- Aquí enlazarás tu CSS más adelante: <link rel="stylesheet" href="css/style.css"> -->
+    <title>Mi CV | Colegio Altair - Portal del Estudiante</title>
+    <meta name="description" content="Panel de gestión interactivo del currículum de Lucía García en el Portal del Estudiante del Colegio Altair.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/cv.css">
+    <!-- Protección de ruta temprana: bloquea el acceso si no hay sesión iniciada -->
+    <script src="js/auth.js"></script>
+    <script>
+        if (window.AltairAuth && !window.AltairAuth.requireAuth()) {
+            document.documentElement.style.display = 'none';
+        }
+    </script>
 </head>
-<body>
+<body class="cv-page" data-page="cv">
+    <!-- Encabezado institucional modular cargado dinámicamente por js/main.js -->
+    <div id="header-placeholder"></div>
 
-    <!-- ENCABEZADO GLOBAL SEMÁNTICO -->
-    <header class="main-header" aria-label="Cabecera principal">
-        <div class="logo-wrapper">
-            <img src="img/logoAltair.jfif" alt="Logo corporativo del Colegio Altair" width="250" height="80">
-            <span>Colegio Altair - Portal del Estudiante</span>
-        </div>
-        <nav class="acciones-usuario" aria-label="Navegación de usuario">
-            <button type="button" class="btn-volver">&larr; Volver al Inicio</button>
-            <div class="perfil-mini">
-                <span>Lucía García<br><small>4.º ESO - Grupo B</small></span>
-                <img src="img/fotoLucia.jfif" alt="Avatar de Lucía García, alumna de 4º de ESO" width="50" height="50">
+    <main id="main-content" class="cv-workspace">
+        <!-- Barra de herramientas superior (no imprimible) -->
+        <section class="cv-toolbar no-print" aria-label="Herramientas de gestión del currículum">
+            <div class="cv-toolbar__title-group">
+                <span class="cv-toolbar__badge">Mi CV</span>
+                <h1 class="cv-toolbar__title" id="toolbar-student-heading">Panel de Gestión - Lucía García</h1>
             </div>
-        </nav>
-    </header>
 
-    <!-- CONTENEDOR PRINCIPAL ÚNICO -->
-    <main id="main-content">
+            <div class="cv-toolbar__actions">
+                <button type="button" id="btn-share-cv" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span>Compartir / Enviar</span>
+                </button>
 
-        <!-- =========================================================
-             VISTA 1: LECTURA DEL CV 
-             ========================================================= -->
-        <article id="ventana-lectura" aria-hidden="false">
-            <header class="barra-herramientas">
-                <h1>Mi CV</h1>
-                <div class="botones-accion">
-                    <button type="button" id="btn-compartir" aria-controls="modal-compartir" aria-expanded="false">&#128279; Compartir / Enviar</button>
-                    <button type="button" id="btn-imprimir" aria-controls="modal-imprimir" aria-expanded="false">&#128424; Imprimir</button>
-                    <!-- Este botón controla la apertura de la ventana de edición -->
-                    <button type="button" id="btn-editar" aria-controls="ventana-edicion" aria-expanded="false">&#9998; Editar</button>
-                </div>
-            </header>
+                <button type="button" id="btn-reset-figma" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                    <span>Restaurar Datos de Figma</span>
+                </button>
 
-            <section class="documento-cv">
-                <aside class="columna-contacto" aria-label="Datos de contacto y habilidades">
-                    <!-- Uso de figure y figcaption para agrupar semánticamente la imagen (UT3) -->
-                    <figure class="foto-perfil-cv">
-                        <img src="img/fotolucia.jfif" alt="Fotografía formal de Lucía García" width="180" height="180" loading="lazy">
-                        <figcaption class="sr-only">Fotografía de perfil profesional</figcaption>
+                <button type="button" id="btn-download-pdf" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Descargar CV (PDF)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Documento CV en dos columnas estilo Figma (optimizado para A4 en impresión) -->
+        <article class="cv-document" id="cv-document" aria-label="Currículum vitae de Lucía García">
+            <!-- COLUMNA IZQUIERDA (Azul marino #0D233A, texto blanco) -->
+            <aside class="cv-sidebar" aria-label="Identidad, contacto y habilidades">
+                <div class="cv-identity">
+                    <figure class="cv-avatar-wrap">
+                        <img src="img/lucia.png" alt="Fotografía de perfil de Lucía García" class="cv-avatar" id="cv-avatar-img" width="152" height="152">
                     </figure>
-                    
-                    <h2>Contacto</h2>
-                    <ul>
-                        <li><strong>Móvil:</strong> 600 123 456</li>
-                        <li><strong>Fijo:</strong> 954 11 22 33</li>
-                        <li><strong>Email:</strong> lgarcia@colegioaltair.net</li>
-                        <li><strong>Email 2:</strong> lucia.garcia@gmail.com</li>
-                        <li><strong>Domicilio:</strong> Calle Primavera, 15. 2º B. 41001 - Sevilla</li>
-                    </ul>
-
-                    <h2>Habilidades</h2>
-                    <ul>
-                        <li>Comunicación y escucha activa</li>
-                        <li>Trabajo en equipo</li>
-                        <li>Organización del estudio</li>
-                        <li>Resolución de problemas</li>
-                        <li>Programación con Arduino</li>
-                    </ul>
-                </aside>
-
-                <div class="columna-contenido">
-                    <header>
-                        <h2>Lucía García</h2>
-                        <p>Estudiante de 4.º ESO - Colegio Altair</p>
-                    </header>
-
-                    <section aria-labelledby="titulo-perfil">
-                        <h3 id="titulo-perfil">Perfil Profesional</h3>
-                        <p>Soy alumna de 4.º de ESO, con interés por la tecnología y el aprendizaje colaborativo. Me gusta ayudar a mis compañeros y participar en proyectos del colegio...</p>
-                    </section>
-
-                    <section aria-labelledby="titulo-formacion">
-                        <h3 id="titulo-formacion">Formación Académica</h3>
-                        <article class="item-formacion">
-                            <p><small>Curso 2026-2027 - En curso</small></p>
-                            <h4>Educación Secundaria Obligatoria</h4>
-                            <p>Colegio Altair - 4.º ESO - Grupo B</p>
-                        </article>
-                        <article class="item-formacion">
-                            <p><small>Julio 2026</small></p>
-                            <h4>Taller de robótica y programación</h4>
-                            <p>Campus tecnológico de verano</p>
-                        </article>
-                    </section>
-
-                    <section aria-labelledby="titulo-experiencia">
-                        <h3 id="titulo-experiencia">Experiencia</h3>
-                        <article class="item-experiencia">
-                            <p><small>Septiembre 2026 - Actualidad - Voluntariado</small></p>
-                            <h4>Apoyo escolar entre compañeros</h4>
-                            <p>Colegio Altair - Acompañamiento a alumnos de 1.º de ESO en sus tareas...</p>
-                        </article>
-                    </section>
+                    <h2 class="cv-identity__name" id="cv-name">Lucía García</h2>
+                    <p class="cv-identity__subtitle" id="cv-subtitle">Estudiante de 4.º ESO · Colegio Altair</p>
                 </div>
-            </section>
-        </article>
 
-        <!-- =========================================================
-             VISTA 2: EDICIÓN DEL CV 
-             ========================================================= -->
-        <!-- Oculto por defecto. aria-hidden notifica a los lectores de pantalla -->
-        <article id="ventana-edicion" style="display: none;" aria-hidden="true">
-            <header class="barra-herramientas">
-                <h1>Mi CV <small>(Modo edición)</small></h1>
-                <div class="botones-accion">
-                    <button type="button" id="btn-cancelar-edicion">Cancelar</button>
-                    <button type="button" id="btn-guardar-cambios">Guardar Cambios</button>
-                </div>
-            </header>
+                <!-- Bloque Contacto -->
+                <section class="sidebar-block" aria-labelledby="heading-contact">
+                    <div class="sidebar-block__header">
+                        <h3 id="heading-contact" class="sidebar-block__title">Contacto</h3>
+                        <button type="button" id="btn-edit-contact" class="btn-icon-light no-print" aria-label="Editar datos personales y de contacto" title="Editar datos personales y de contacto">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                                <path d="m15 5 4 4"></path>
+                            </svg>
+                            <span>Editar</span>
+                        </button>
+                    </div>
 
-            <!-- Region viva para notificar cambios dinámicos a usuarios con discapacidad -->
-            <div id="notificacion-guardado" aria-live="polite" aria-atomic="true"></div>
+                    <ul class="contact-list" id="cv-contact-list">
+                        <!-- Renderizado dinámicamente desde js/cv.js -->
+                    </ul>
+                </section>
 
-            <form id="formulario-cv">
-                <section class="documento-cv">
-                    <aside class="columna-contacto" aria-label="Edición de contacto">
-                        <button type="button">Cambiar Foto de Perfil</button>
-                        
-                        <h2>Contacto</h2>
-                        <label>Móvil: <input type="text" value="600 123 456"></label><br>
-                        <label>Fijo: <input type="text" value="954 11 22 33"></label><br>
-                        <label>Email: <input type="email" value="lgarcia@colegioaltair.net"></label><br>
-                        <label>Domicilio: <textarea>Calle Primavera, 15. 2º B. 41001 - Sevilla</textarea></label>
+                <!-- Bloque Habilidades -->
+                <section class="sidebar-block" aria-labelledby="heading-skills">
+                    <div class="sidebar-block__header">
+                        <h3 id="heading-skills" class="sidebar-block__title">Habilidades</h3>
+                        <button type="button" id="btn-add-skill" class="btn-icon-light no-print" aria-label="Añadir nueva habilidad">
+                            <span>+ Añadir</span>
+                        </button>
+                    </div>
 
-                        <h2>Habilidades</h2>
-                        <ul id="lista-habilidades-edit">
-                            <li><input type="text" value="Comunicación y escucha activa" aria-label="Habilidad"> <button type="button" class="btn-eliminar" aria-label="Eliminar habilidad">X</button></li>
-                            <li><input type="text" value="Trabajo en equipo" aria-label="Habilidad"> <button type="button" class="btn-eliminar" aria-label="Eliminar habilidad">X</button></li>
-                        </ul>
-                        <button type="button" id="btn-add-habilidad">+ Añadir Habilidad</button>
-                    </aside>
+                    <ul class="skills-list" id="cv-skills-list" aria-label="Lista de habilidades">
+                        <!-- Renderizado dinámicamente desde js/cv.js -->
+                    </ul>
+                </section>
+            </aside>
 
-                    <div class="columna-contenido">
-                        <label>Nombre Completo: <input type="text" value="Lucía García"></label><br>
-                        <label>Subtítulo Profesional: <input type="text" value="Estudiante de 4.º ESO - Colegio Altair"></label>
+            <!-- COLUMNA DERECHA (Blanca con bordes suaves) -->
+            <div class="cv-main">
+                <!-- Bloque Perfil -->
+                <section class="cv-section" aria-labelledby="heading-profile">
+                    <div class="cv-section__header">
+                        <h3 id="heading-profile" class="cv-section__title">Perfil</h3>
+                        <button type="button" id="btn-edit-profile" class="btn-section-action no-print" aria-label="Editar extracto de perfil">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                                <path d="m15 5 4 4"></path>
+                            </svg>
+                            <span>Editar</span>
+                        </button>
+                    </div>
+                    <p class="cv-profile-text" id="cv-profile-text"></p>
+                </section>
 
-                        <h2>Perfil Profesional</h2>
-                        <textarea rows="4" style="width: 100%;" aria-label="Descripción del perfil profesional">Soy alumna de 4.º de ESO, con interés por la tecnología...</textarea>
+                <!-- Bloque Formación Académica -->
+                <section class="cv-section" aria-labelledby="heading-education">
+                    <div class="cv-section__header">
+                        <h3 id="heading-education" class="cv-section__title">Formación Académica</h3>
+                        <button type="button" id="btn-add-education" class="btn-section-action btn-section-action--accent no-print">
+                            <span>+ Añadir Formación</span>
+                        </button>
+                    </div>
 
-                        <h2>Formación Académica</h2>
-                        <div id="contenedor-formacion">
-                            <fieldset class="item-formacion-edit">
-                                <legend class="sr-only">Bloque de formación</legend>
-                                <input type="text" value="Curso 2026-2027 - En curso" aria-label="Fecha de formación">
-                                <input type="text" value="Educación Secundaria Obligatoria" aria-label="Título obtenido">
-                                <textarea aria-label="Descripción de la formación">Colegio Altair - 4.º ESO - Grupo B</textarea>
-                                <button type="button" class="btn-eliminar">Eliminar Formación</button>
-                                <hr>
-                            </fieldset>
-                        </div>
-                        <button type="button" id="btn-add-formacion">+ Añadir Formación</button>
-
-                        <h2>Experiencia</h2>
-                        <div id="contenedor-experiencia">
-                            <fieldset class="item-experiencia-edit">
-                                <legend class="sr-only">Bloque de experiencia</legend>
-                                <input type="text" value="Septiembre 2026 - Actualidad - Voluntariado" aria-label="Fecha de experiencia">
-                                <input type="text" value="Apoyo escolar entre compañeros" aria-label="Puesto o cargo">
-                                <textarea aria-label="Descripción de la experiencia">Colegio Altair - Acompañamiento a alumnos de 1.º de ESO...</textarea>
-                                <button type="button" class="btn-eliminar">Eliminar Experiencia</button>
-                                <hr>
-                            </fieldset>
-                        </div>
-                        <button type="button" id="btn-add-experiencia">+ Añadir Experiencia</button>
+                    <div class="timeline" id="cv-education-list">
+                        <!-- Renderizado dinámicamente desde js/cv.js -->
                     </div>
                 </section>
-            </form>
-        </article>
 
+                <!-- Bloque Experiencia / Voluntariado -->
+                <section class="cv-section" aria-labelledby="heading-experience">
+                    <div class="cv-section__header">
+                        <h3 id="heading-experience" class="cv-section__title">Experiencia / Voluntariado</h3>
+                        <button type="button" id="btn-add-experience" class="btn-section-action btn-section-action--accent no-print">
+                            <span>+ Añadir Experiencia</span>
+                        </button>
+                    </div>
+
+                    <div class="timeline" id="cv-experience-list">
+                        <!-- Renderizado dinámicamente desde js/cv.js -->
+                    </div>
+                </section>
+            </div>
+        </article>
     </main>
 
-    <!-- =========================================================
-         VENTANAS MODALES (Nativas HTML5)
-         ========================================================= -->
-    <dialog id="modal-compartir" aria-labelledby="titulo-compartir">
-        <div class="modal-contenido">
-            <p><small>CURRÍCULUM - COMPARTIR DOCUMENTO</small></p>
-            <h2 id="titulo-compartir">Compartir documento</h2>
-            <div class="opciones-compartir">
-                <button type="button">&#9993; Gmail</button>
-                <button type="button">&#128172; WhatsApp</button>
-                <button type="button">&#128279; Copiar Enlace</button>
-            </div>
-            <br>
-            <button type="button" id="btn-cerrar-compartir">Cerrar</button>
-        </div>
-    </dialog>
+    <!-- Pie de página institucional modular cargado dinámicamente por js/main.js -->
+    <div id="footer-placeholder"></div>
 
-    <dialog id="modal-imprimir" aria-labelledby="titulo-imprimir">
-        <div class="modal-contenido">
-            <p><small>CURRÍCULUM - IMPRESIÓN Y EXPORTACIÓN</small></p>
-            <h2 id="titulo-imprimir">Opciones de impresión</h2>
-            <div class="opciones-imprimir">
-                <button type="button">&#128424; Imprimir en papel</button>
-                <button type="button">&#128196; Descargar PDF</button>
-            </div>
-            <br>
-            <button type="button" id="btn-cerrar-imprimir">Cancelar</button>
-        </div>
-    </dialog>
+    <!-- =====================================================================
+         MODALES INTEGRADOS DE GESTIÓN CRUD (No imprimibles)
+         ===================================================================== -->
 
-    <!-- ENLACE AL SCRIPT EXTERNO -->
-    <script src="js/cv.js" defer></script>
+    <!-- 1. Modal: Editar Datos Personales y de Contacto -->
+    <div id="modal-contact" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-contact-title" hidden>
+        <div class="modal-dialog">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">CURRÍCULUM &middot; DATOS PERSONALES</span>
+                    <h2 id="modal-contact-title" class="modal-title">Editar Datos Personales y Contacto</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-contact" aria-label="Cerrar modal">&times;</button>
+            </header>
+            <form id="form-contact" class="modal-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="input-name" class="form-label">Nombre Completo *</label>
+                            <input type="text" id="input-name" class="form-input" required placeholder="Ej: Lucía García">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-group" class="form-label">Curso y Grupo</label>
+                            <input type="text" id="input-group" class="form-input" placeholder="Ej: 4.º ESO · Grupo B">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-subtitle" class="form-label">Subtítulo Académico *</label>
+                        <input type="text" id="input-subtitle" class="form-input" required placeholder="Ej: Estudiante de 4.º ESO · Colegio Altair">
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="input-mobile" class="form-label">Teléfono Móvil *</label>
+                            <input type="tel" id="input-mobile" class="form-input" required placeholder="Ej: 600 123 456">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-landline" class="form-label">Teléfono Fijo</label>
+                            <input type="tel" id="input-landline" class="form-input" placeholder="Ej: 954 11 22 33">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="input-email-primary" class="form-label">Email Institucional *</label>
+                            <input type="email" id="input-email-primary" class="form-input" required placeholder="lgarcia@colegioaltair.net">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-email-secondary" class="form-label">Email Personal</label>
+                            <input type="email" id="input-email-secondary" class="form-input" placeholder="lucia.garcia@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-address" class="form-label">Domicilio</label>
+                        <textarea id="input-address" class="form-textarea" rows="2" placeholder="Calle Primavera, 15, 2º B&#10;41001 · Sevilla, Sevilla"></textarea>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="modal-contact">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Modal: Editar Extracto de Perfil -->
+    <div id="modal-profile" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-profile-title" hidden>
+        <div class="modal-dialog">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">CURRÍCULUM &middot; EXTRACTO</span>
+                    <h2 id="modal-profile-title" class="modal-title">Editar Extracto de Perfil</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-profile" aria-label="Cerrar modal">&times;</button>
+            </header>
+            <form id="form-profile" class="modal-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="input-profile" class="form-label">Descripción del Perfil *</label>
+                        <textarea id="input-profile" class="form-textarea" rows="5" maxlength="600" required placeholder="Describe tus intereses académicos, fortalezas y objetivos..."></textarea>
+                        <div class="form-helper-row">
+                            <span class="form-hint">Redacta un resumen breve en primera persona.</span>
+                            <span id="profile-char-count" class="char-counter">0 / 600</span>
+                        </div>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="modal-profile">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Perfil</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Modal: Añadir / Editar Habilidad -->
+    <div id="modal-skill" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-skill-title" hidden>
+        <div class="modal-dialog modal-dialog--sm">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">CURRÍCULUM &middot; COMPETENCIAS</span>
+                    <h2 id="modal-skill-title" class="modal-title">Añadir Habilidad</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-skill" aria-label="Cerrar modal">&times;</button>
+            </header>
+            <form id="form-skill" class="modal-form" novalidate>
+                <input type="hidden" id="input-skill-index" value="-1">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="input-skill-name" class="form-label">Nombre de la habilidad *</label>
+                        <input type="text" id="input-skill-name" class="form-input" maxlength="80" required placeholder="Ej: Programación en Python, Oratoria...">
+                    </div>
+                    <div class="modal-skills-preview">
+                        <span class="form-label">Habilidades actuales (pulsa &times; para quitar)</span>
+                        <div id="modal-skills-pills" class="modal-pills-list"></div>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="modal-skill">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-skill">Guardar Habilidad</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Modal: Añadir / Editar Formación Académica -->
+    <div id="modal-education" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-education-title" hidden>
+        <div class="modal-dialog">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">CURRÍCULUM &middot; FORMACIÓN ACADÉMICA</span>
+                    <h2 id="modal-education-title" class="modal-title">Añadir Formación Académica</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-education" aria-label="Cerrar modal">&times;</button>
+            </header>
+            <form id="form-education" class="modal-form" novalidate>
+                <input type="hidden" id="input-edu-id" value="">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="input-edu-date" class="form-label">Fecha / Curso *</label>
+                        <input type="text" id="input-edu-date" class="form-input" required placeholder="Ej: Curso 2026–2027 · En curso">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-edu-title" class="form-label">Título / Estudios *</label>
+                        <input type="text" id="input-edu-title" class="form-input" required placeholder="Ej: Educación Secundaria Obligatoria">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-edu-center" class="form-label">Centro / Institución *</label>
+                        <input type="text" id="input-edu-center" class="form-input" required placeholder="Ej: Colegio Altair · 4.º ESO - Grupo B">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-edu-description" class="form-label">Descripción</label>
+                        <textarea id="input-edu-description" class="form-textarea" rows="3" placeholder="Detalles sobre asignaturas, proyectos o logros destacados..."></textarea>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="modal-education">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-education">Guardar Formación</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Modal: Añadir / Editar Experiencia / Voluntariado -->
+    <div id="modal-experience" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-experience-title" hidden>
+        <div class="modal-dialog">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">CURRÍCULUM &middot; EXPERIENCIA / VOLUNTARIADO</span>
+                    <h2 id="modal-experience-title" class="modal-title">Añadir Experiencia / Voluntariado</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-experience" aria-label="Cerrar modal">&times;</button>
+            </header>
+            <form id="form-experience" class="modal-form" novalidate>
+                <input type="hidden" id="input-exp-id" value="">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="input-exp-date" class="form-label">Fecha *</label>
+                        <input type="text" id="input-exp-date" class="form-input" required placeholder="Ej: Septiembre 2026 – Actualidad · Voluntariado">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-exp-role" class="form-label">Puesto / Actividad *</label>
+                        <input type="text" id="input-exp-role" class="form-input" required placeholder="Ej: Apoyo escolar entre compañeros">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-exp-org" class="form-label">Centro / Organización *</label>
+                        <input type="text" id="input-exp-org" class="form-input" required placeholder="Ej: Colegio Altair">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-exp-description" class="form-label">Descripción</label>
+                        <textarea id="input-exp-description" class="form-textarea" rows="3" placeholder="Funciones desarrolladas y aprendizajes obtenidos..."></textarea>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="modal-experience">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-experience">Guardar Experiencia</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. Modal: Compartir Documento (Estilo Figma) -->
+    <div id="modal-share" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-share-title" hidden>
+        <div class="modal-dialog modal-dialog--sm">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">CURRÍCULUM &middot; COMPARTIR DOCUMENTO</span>
+                    <h2 id="modal-share-title" class="modal-title">Compartir documento</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-share" aria-label="Cerrar modal">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="share-grid">
+                    <button type="button" id="btn-share-gmail" class="share-option">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                        <span>Gmail</span>
+                    </button>
+                    <button type="button" id="btn-share-whatsapp" class="share-option">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                        <span>WhatsApp</span>
+                    </button>
+                    <button type="button" id="btn-share-copy" class="share-option">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        <span>Copiar Enlace</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Modal: Confirmación reutilizable (Estilo Figma Alerta) -->
+    <div id="modal-confirm" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title" hidden>
+        <div class="modal-dialog modal-dialog--sm">
+            <header class="modal-header">
+                <div>
+                    <span class="modal-eyebrow" id="modal-confirm-eyebrow">CONFIRMACIÓN</span>
+                    <h2 id="modal-confirm-title" class="modal-title">¿Estás seguro?</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-confirm" aria-label="Cerrar modal">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="confirm-warning">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <p id="modal-confirm-message">Esta acción no se puede deshacer.</p>
+                </div>
+            </div>
+            <footer class="modal-footer modal-footer--split">
+                <button type="button" id="btn-confirm-accept" class="btn btn-secondary">Sí, continuar</button>
+                <button type="button" class="btn btn-primary" data-close-modal="modal-confirm">No, volver</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Contenedor de notificaciones flotantes (accesible) -->
+    <div id="toast-container" class="toast-container no-print" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/cv.js"></script>
 </body>
 </html>
